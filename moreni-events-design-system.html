@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moreni Events — Brand & Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* ===== CORE BRAND ===== */
+  --sand-50:#F7F5F3;  --sand-100:#EFECE7; --sand-200:#E1DBD0; --sand-300:#D3CABB;
+  --sand-400:#C7BCA8; --sand-500:#BBAD95; --sand-600:#A79576; --sand-700:#8D7C5E;
+  --sand-800:#665B47; --sand-900:#474033;
+
+  --navy-50:#EDF0F4; --navy-100:#D3DBE5; --navy-200:#A6B5C6; --navy-300:#6E84A0;
+  --navy-400:#3F5777; --navy-500:#28405E; --navy-600:#1F3350; --navy-700:#1B2A41;
+  --navy-800:#14202F; --navy-900:#0E1722;
+
+  --ivory:#F6F1E7;
+  --stone:#D9D2C5;
+  --champagne:#C2A878;
+  --rose:#C3A29B;
+  --charcoal:#2A2724;
+  --bg:#FBF9F4;
+
+  /* ===== SEMANTIC ===== */
+  --color-primary:var(--sand-500);
+  --color-ink:var(--navy-700);
+  --color-ink-soft:var(--navy-500);
+  --color-accent:var(--champagne);
+  --color-surface:var(--ivory);
+  --color-page:var(--bg);
+  --color-line:#E4DCCD;
+  --color-success:#5C7C58;
+  --color-error:#A24B3C;
+
+  /* ===== TYPE ===== */
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost',-apple-system,system-ui,sans-serif;
+  --script:'Pinyon Script',cursive;
+
+  /* ===== SPACING (8pt base) ===== */
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px;
+  --s-6:32px; --s-7:48px; --s-8:64px; --s-9:96px; --s-10:128px; --s-11:192px;
+
+  /* ===== RADIUS ===== */
+  --r-none:0; --r-sm:2px; --r-md:4px; --r-lg:8px; --r-pill:999px;
+
+  /* ===== SHADOWS ===== */
+  --sh-xs:0 1px 2px rgba(27,42,65,.05);
+  --sh-sm:0 2px 8px rgba(27,42,65,.06);
+  --sh-md:0 8px 28px rgba(27,42,65,.10);
+  --sh-lg:0 20px 60px rgba(27,42,65,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--color-page);color:var(--color-ink);
+  font-family:var(--sans);font-weight:300;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.01em}
+.eyebrow{font-family:var(--sans);font-weight:400;font-size:11px;letter-spacing:.32em;
+  text-transform:uppercase;color:var(--sand-700)}
+a{color:inherit}
+code{font-family:'SF Mono',Menlo,monospace;font-size:.82em;background:var(--sand-100);
+  padding:2px 6px;border-radius:var(--r-sm);color:var(--navy-700)}
+
+/* layout */
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--s-6)}
+.section{padding:var(--s-10) 0;border-top:1px solid var(--color-line)}
+.section:first-of-type{border-top:none}
+.sec-head{margin-bottom:var(--s-8);max-width:760px}
+.sec-head h2{font-size:clamp(34px,4.5vw,56px);margin:var(--s-3) 0}
+.sec-head p{font-size:18px;color:var(--color-ink-soft);max-width:620px}
+.grid{display:grid;gap:var(--s-5)}
+.note{font-size:13px;color:var(--sand-700);letter-spacing:.02em}
+
+/* ===== TOP BAR / NAV ===== */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(251,249,244,.86);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--color-line)}
+.topbar .inner{max-width:1180px;margin:0 auto;padding:18px var(--s-6);
+  display:flex;align-items:center;justify-content:space-between;gap:var(--s-5)}
+.brandmark{font-family:var(--serif);font-size:21px;letter-spacing:.14em;text-transform:uppercase}
+.brandmark b{font-weight:500}
+.tnav{display:flex;gap:var(--s-5);flex-wrap:wrap}
+.tnav a{font-size:11px;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;
+  color:var(--navy-600);padding-bottom:3px;border-bottom:1px solid transparent;transition:.3s}
+.tnav a:hover{border-color:var(--champagne);color:var(--navy-800)}
+
+/* ===== HERO ===== */
+.hero{padding:var(--s-11) 0 var(--s-10);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 90% at 80% 0%,rgba(194,168,120,.10),transparent 60%),
+             radial-gradient(80% 70% at 0% 100%,rgba(187,173,149,.14),transparent 55%);
+  pointer-events:none}
+.hero .script{font-family:var(--script);font-size:clamp(40px,7vw,86px);color:var(--sand-600);
+  line-height:1;margin-bottom:var(--s-2)}
+.hero h1{font-size:clamp(48px,9vw,118px);font-weight:300;line-height:.96;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--sand-700)}
+.hero .lede{font-size:clamp(17px,2.2vw,22px);color:var(--color-ink-soft);
+  max-width:560px;margin-top:var(--s-5)}
+.meta-row{display:flex;gap:var(--s-7);margin-top:var(--s-7);flex-wrap:wrap;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sand-700)}
+
+/* ===== COLOR ===== */
+.swatch-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.swatch{border:1px solid var(--color-line);border-radius:var(--r-lg);overflow:hidden;background:#fff;
+  box-shadow:var(--sh-xs);transition:.4s}
+.swatch:hover{box-shadow:var(--sh-md);transform:translateY(-3px)}
+.swatch .chip{height:128px;position:relative}
+.swatch .body{padding:var(--s-4) var(--s-5) var(--s-5)}
+.swatch h4{font-size:22px;margin-bottom:2px}
+.swatch .hexrow{display:flex;justify-content:space-between;font-family:var(--sans);
+  font-size:12px;letter-spacing:.06em;color:var(--navy-600);margin:var(--s-2) 0;
+  border-top:1px solid var(--color-line);padding-top:var(--s-2)}
+.swatch .use{font-size:12.5px;color:var(--color-ink-soft);line-height:1.55}
+.tag{display:inline-block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  padding:3px 9px;border-radius:var(--r-pill);margin-top:var(--s-3)}
+.tag.aaa{background:#E4EDE3;color:#3C5A38} .tag.aa{background:#FBF1E0;color:#8A6A2C}
+.tag.deco{background:var(--sand-100);color:var(--sand-800)}
+.ramp{display:flex;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--color-line);margin-top:var(--s-6)}
+.ramp span{flex:1;height:56px;display:flex;align-items:flex-end;justify-content:center;
+  font-size:9px;letter-spacing:.05em;padding-bottom:4px}
+
+/* ===== TYPE SPECIMENS ===== */
+.type-card{border:1px solid var(--color-line);border-radius:var(--r-lg);
+  padding:var(--s-6);background:#fff;margin-bottom:var(--s-5)}
+.type-card .label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--sand-700);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:var(--s-4)}
+.scale-row{display:flex;align-items:baseline;gap:var(--s-5);padding:var(--s-4) 0;
+  border-bottom:1px dashed var(--color-line);flex-wrap:wrap}
+.scale-row:last-child{border-bottom:none}
+.scale-row .spec{font-size:11px;color:var(--sand-700);letter-spacing:.08em;min-width:200px;font-family:var(--sans)}
+.pair{display:grid;grid-template-columns:1fr;gap:var(--s-3)}
+
+/* ===== LOGO ===== */
+.logo-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.logo-cell{border:1px solid var(--color-line);border-radius:var(--r-lg);padding:var(--s-8) var(--s-5);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s-4);
+  min-height:230px;text-align:center}
+.logo-cell.dark{background:var(--navy-700);color:var(--ivory);border-color:var(--navy-700)}
+.logo-cell.sand{background:var(--sand-500)}
+.logo-cell .cap{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sand-700)}
+.logo-cell.dark .cap{color:var(--sand-300)}
+.wordmark{font-family:var(--serif);font-weight:400;letter-spacing:.34em;text-transform:uppercase;
+  font-size:26px;line-height:1.3}
+.wordmark .sub{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.42em;
+  margin-top:8px;color:var(--sand-700)}
+.logo-cell.dark .wordmark .sub{color:var(--sand-300)}
+.monogram{width:96px;height:96px;border:1px solid currentColor;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-family:var(--serif);
+  font-size:40px;letter-spacing:.02em;position:relative}
+.monogram:before{content:"";position:absolute;inset:6px;border:1px solid currentColor;
+  border-radius:50%;opacity:.4}
+.clearspace{position:relative;border:1px dashed var(--sand-400);padding:32px;border-radius:var(--r-md)}
+.clearspace .x{position:absolute;font-size:10px;color:var(--sand-700);letter-spacing:.1em}
+.iconset{display:flex;gap:var(--s-6);flex-wrap:wrap;font-size:11px;color:var(--sand-700);
+  letter-spacing:.12em;text-transform:uppercase}
+.iconset .i{display:flex;flex-direction:column;align-items:center;gap:10px}
+.iconset svg{width:30px;height:30px;stroke:var(--navy-700);fill:none;stroke-width:1.1}
+
+/* ===== UI COMPONENTS ===== */
+.demo{border:1px solid var(--color-line);border-radius:var(--r-lg);padding:var(--s-6);background:#fff}
+.demo + .demo{margin-top:var(--s-5)}
+.demo .title{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--sand-700);
+  margin-bottom:var(--s-5)}
+.btn{font-family:var(--sans);font-weight:400;font-size:12px;letter-spacing:.16em;
+  text-transform:uppercase;padding:15px 34px;border-radius:var(--r-md);cursor:pointer;
+  border:1px solid transparent;transition:.35s ease;display:inline-flex;align-items:center;gap:10px;
+  text-decoration:none}
+.btn-primary{background:var(--navy-700);color:var(--ivory)}
+.btn-primary:hover{background:var(--navy-800);box-shadow:var(--sh-md);transform:translateY(-1px)}
+.btn-secondary{background:transparent;color:var(--navy-700);border-color:var(--navy-700)}
+.btn-secondary:hover{background:var(--navy-700);color:var(--ivory)}
+.btn-ghost{background:var(--sand-100);color:var(--navy-700)}
+.btn-ghost:hover{background:var(--sand-200)}
+.btn-text{background:none;border:none;padding:6px 0;border-bottom:1px solid var(--champagne);
+  border-radius:0;color:var(--navy-700)}
+.btn-text:hover{color:var(--sand-700)}
+.btn-row{display:flex;gap:var(--s-4);flex-wrap:wrap;align-items:center}
+
+.field{margin-bottom:var(--s-5);max-width:420px}
+.field label{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--navy-600);margin-bottom:var(--s-2)}
+.input,.select,.textarea{width:100%;font-family:var(--sans);font-weight:300;font-size:15px;
+  padding:14px 16px;border:1px solid var(--color-line);border-radius:var(--r-md);
+  background:var(--bg);color:var(--navy-800);transition:.3s;font-feature-settings:"liga"}
+.input:focus,.select:focus,.textarea:focus{outline:none;border-color:var(--champagne);
+  box-shadow:0 0 0 3px rgba(194,168,120,.18);background:#fff}
+.textarea{min-height:96px;resize:vertical}
+.field.ok .input{border-color:var(--color-success)}
+.field.err .input{border-color:var(--color-error)}
+.msg{font-size:12px;margin-top:6px;letter-spacing:.04em}
+.msg.ok{color:var(--color-success)} .msg.err{color:var(--color-error)}
+
+.card{border:1px solid var(--color-line);border-radius:var(--r-lg);overflow:hidden;background:#fff;
+  transition:.45s ease}
+.card:hover{box-shadow:var(--sh-lg);transform:translateY(-4px)}
+.card .img{aspect-ratio:4/5;position:relative;overflow:hidden}
+.card .img .ph{position:absolute;inset:0;transition:transform .8s ease}
+.card:hover .img .ph{transform:scale(1.05)}
+.card .loc{position:absolute;top:14px;left:14px;font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase;color:#fff;background:rgba(27,42,65,.4);backdrop-filter:blur(6px);
+  padding:5px 11px;border-radius:var(--r-pill)}
+.card .body{padding:var(--s-5)}
+.card .body .k{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--sand-700)}
+.card .body h4{font-size:24px;margin:6px 0 8px}
+.card .body p{font-size:14px;color:var(--color-ink-soft)}
+.service-card{border:none;border-top:1px solid var(--navy-700);padding-top:var(--s-4);background:none}
+.service-card:hover{transform:none;box-shadow:none}
+.service-card .num{font-family:var(--serif);font-size:13px;color:var(--champagne);letter-spacing:.1em}
+.service-card h4{font-size:26px;margin:var(--s-3) 0 var(--s-2)}
+.service-card p{font-size:14px;color:var(--color-ink-soft)}
+
+/* sections demo */
+.demo-hero{background:var(--navy-700);color:var(--ivory);border-radius:var(--r-lg);
+  padding:var(--s-10) var(--s-7);position:relative;overflow:hidden;text-align:center}
+.demo-hero:before{content:"";position:absolute;inset:0;
+  background:radial-gradient(70% 60% at 50% 0%,rgba(194,168,120,.18),transparent 60%)}
+.demo-hero .eyebrow{color:var(--champagne);position:relative}
+.demo-hero h3{font-size:clamp(34px,5vw,60px);font-weight:300;position:relative;margin:var(--s-3) 0}
+.demo-hero h3 em{font-style:italic;color:var(--sand-300)}
+.demo-quote{background:var(--sand-100);border-radius:var(--r-lg);padding:var(--s-9) var(--s-7);text-align:center}
+.demo-quote blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(22px,3vw,34px);
+  font-weight:300;line-height:1.4;max-width:760px;margin:0 auto var(--s-5);color:var(--navy-700)}
+.demo-quote .who{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--sand-700)}
+.divider{height:1px;background:var(--color-line);margin:var(--s-7) 0;position:relative}
+.divider.ornate{background:none;text-align:center}
+.divider.ornate:before{content:"✦";color:var(--champagne);font-size:13px}
+
+/* tokens */
+pre{background:var(--navy-800);color:#D9E1EC;border-radius:var(--r-lg);padding:var(--s-6);
+  overflow:auto;font-family:'SF Mono',Menlo,monospace;font-size:12.5px;line-height:1.65}
+pre code{background:none;color:inherit;padding:0}
+.copybtn{float:right;font-size:10px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;
+  background:var(--champagne);color:var(--navy-800);border:none;padding:7px 14px;border-radius:var(--r-sm)}
+
+/* principles */
+.principles{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.principle{border-top:1px solid var(--navy-700);padding-top:var(--s-4)}
+.principle .n{font-family:var(--serif);font-size:13px;color:var(--champagne);letter-spacing:.1em}
+.principle h4{font-size:21px;margin:var(--s-2) 0 var(--s-2)}
+.principle p{font-size:14px;color:var(--color-ink-soft)}
+
+/* visual language tiles */
+.viz{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.viz .t{border:1px solid var(--color-line);border-radius:var(--r-lg);padding:var(--s-5);background:#fff}
+.viz .t h4{font-size:18px;margin-bottom:var(--s-2)}
+.viz .t p{font-size:13.5px;color:var(--color-ink-soft)}
+.crop-demo{display:flex;gap:var(--s-4);flex-wrap:wrap;margin-top:var(--s-5)}
+.crop{border:1px solid var(--color-line);border-radius:var(--r-md);overflow:hidden;text-align:center}
+.crop .ar{display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;
+  letter-spacing:.1em;background:linear-gradient(135deg,var(--navy-600),var(--sand-600))}
+
+/* manifesto */
+.manifesto{background:var(--navy-700);color:var(--ivory);border-radius:var(--r-lg);
+  padding:clamp(40px,7vw,96px);position:relative;overflow:hidden}
+.manifesto:before{content:"";position:absolute;inset:0;
+  background:radial-gradient(60% 80% at 100% 0%,rgba(194,168,120,.16),transparent 55%)}
+.manifesto .script{font-family:var(--script);font-size:clamp(38px,6vw,72px);color:var(--sand-300);position:relative}
+.manifesto h3{font-size:clamp(28px,4vw,46px);font-weight:300;position:relative;margin:var(--s-3) 0 var(--s-6);max-width:14ch}
+.manifesto p{position:relative;font-size:17px;line-height:1.85;color:var(--sand-100);max-width:62ch;margin-bottom:var(--s-4)}
+.manifesto em{color:var(--champagne);font-style:italic}
+
+footer{padding:var(--s-9) 0 var(--s-8);text-align:center;color:var(--sand-700);font-size:12px;
+  letter-spacing:.14em;text-transform:uppercase;border-top:1px solid var(--color-line)}
+
+@media(max-width:640px){
+  .wrap{padding:0 var(--s-5)}
+  .section{padding:var(--s-9) 0}
+  .meta-row{gap:var(--s-5)}
+  .tnav{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== TOPBAR ===================== -->
+<div class="topbar"><div class="inner">
+  <div class="brandmark">Moreni<b> Events</b></div>
+  <nav class="tnav">
+    <a href="#strategy">Strategy</a><a href="#mood">Mood</a><a href="#color">Colour</a>
+    <a href="#type">Type</a><a href="#logo">Logo</a><a href="#visual">Visual</a>
+    <a href="#ui">Components</a><a href="#tokens">Tokens</a><a href="#access">Access</a>
+    <a href="#mobile">Mobile</a><a href="#manifesto">Manifesto</a>
+  </nav>
+</div></div>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero"><div class="wrap">
+  <div class="script">Brand &amp; Design System</div>
+  <h1>Celebrations crafted<br>with <em>soul</em>.</h1>
+  <p class="lede">A complete visual language for Moreni Events — a design-led wedding &amp; event studio
+    rooted in Reykjavík &amp; London, orchestrating bespoke celebrations worldwide.</p>
+  <div class="meta-row">
+    <span>Version 1.0</span><span>Quiet Luxury</span><span>Editorial · Romantic · International</span>
+  </div>
+</div></header>
+
+<!-- ===================== 1. STRATEGY ===================== -->
+<section class="section" id="strategy"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">01 — Brand Strategy</span>
+    <h2>The quiet confidence of a brand that has nothing to prove</h2>
+    <p>Moreni Events sells trust, taste and time. The system exists to make every touchpoint feel
+      like the inside of an Aman suite: considered, calm, and unmistakably expensive without ever
+      raising its voice.</p>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+    <div class="viz t"><h4>Positioning</h4><p>The studio for couples who want their celebration to feel
+      like <em>them</em> — not a Pinterest board. Design-led, story-first, intentionally exclusive.</p></div>
+    <div class="viz t"><h4>Promise</h4><p>"We listen before we design, and we design before we plan."
+      Every detail traces back to a genuine story, never a trend.</p></div>
+    <div class="viz t"><h4>Audience</h4><p>Discerning, well-travelled couples (and their families) commissioning
+      destination &amp; heritage celebrations across Iceland, the UK and beyond.</p></div>
+    <div class="viz t"><h4>Personality</h4><p>European elegance · craftsmanship · modern romance ·
+      understated luxury · personal service · cinematic restraint.</p></div>
+    <div class="viz t"><h4>Voice</h4><p>Warm, precise, unhurried. First-person plural ("we"). No corporate
+      stiffness, no exclamation marks, no hype. Speaks the way it designs.</p></div>
+    <div class="viz t"><h4>Reference set</h4><p>Aman · Four Seasons Private Retreats · Vogue Weddings ·
+      The Lane · Cartier · Ralph Lauren Home · Soho House.</p></div>
+  </div>
+</div></section>
+
+<!-- ===================== 2. MOOD BOARD ===================== -->
+<section class="section" id="mood"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">02 — Mood Board</span>
+    <h2>The feeling, before the pixels</h2>
+    <p>If the brand were a room, it would be candle-lit at dusk in a Nordic manor: warm stone walls,
+      navy velvet, a single tall taper, linen, and the last of the daylight on snow.</p>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+    <div class="viz t"><h4>Materials</h4><p>Raw linen, aged brass, hand-thrown ceramic, undyed wax,
+      cold stone, dried botanicals.</p></div>
+    <div class="viz t"><h4>Light</h4><p>Low golden candlelight; flat, silver Nordic daylight; long shadows;
+      never harsh, never flat-lit.</p></div>
+    <div class="viz t"><h4>Texture</h4><p>Matte paper, deckled edges, soft focus, grain, fabric weave —
+      tactile and analogue, never glossy.</p></div>
+    <div class="viz t"><h4>Motion</h4><p>Slow. Drifting mist, a settling veil, a flame's flicker, a hand
+      reaching across a long table.</p></div>
+    <div class="viz t"><h4>Places</h4><p>Lake Como villas, Icelandic glaciers, English manor lawns,
+      botanical glasshouses, candlelit cellars.</p></div>
+  </div>
+</div></section>
+
+<!-- ===================== 3. COLOUR ===================== -->
+<section class="section" id="color"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">03 — Colour System</span>
+    <h2>Warm sand, anchored by deep navy</h2>
+    <p>The primary, <strong>Moreni Sand</strong>, is drawn directly from the reference object — a warm,
+      lived-in greige that reads as linen and stone. It is paired with a near-black navy for authority,
+      and supported by a small, restrained family of warm neutrals and two romantic accents.</p>
+  </div>
+
+  <div class="grid swatch-grid">
+    <!-- Sand -->
+    <div class="swatch">
+      <div class="chip" style="background:var(--sand-500)"></div>
+      <div class="body"><h4>Moreni Sand <span class="note">/ primary</span></h4>
+        <div class="hexrow"><span>#BBAD95</span><span>187 · 173 · 149</span></div>
+        <p class="use">The signature. Large fills, section grounds, hairlines, icon strokes, image
+          duotone. Sampled from the brand reference image.</p>
+        <span class="tag deco">Decorative / large only on light · 1.96:1</span>
+      </div>
+    </div>
+    <!-- Navy -->
+    <div class="swatch">
+      <div class="chip" style="background:var(--navy-700)"></div>
+      <div class="body"><h4>Deep Navy <span class="note">/ ink</span></h4>
+        <div class="hexrow"><span>#1B2A41</span><span>27 · 42 · 65</span></div>
+        <p class="use">Primary text, headlines, footers, primary buttons, dark sections. The voice of
+          authority and the workhorse of the palette.</p>
+        <span class="tag aaa">AAA on ivory · 12.83:1</span>
+      </div>
+    </div>
+    <!-- Ivory -->
+    <div class="swatch">
+      <div class="chip" style="background:var(--ivory);border-bottom:1px solid var(--color-line)"></div>
+      <div class="body"><h4>Warm Ivory <span class="note">/ surface</span></h4>
+        <div class="hexrow"><span>#F6F1E7</span><span>246 · 241 · 231</span></div>
+        <p class="use">Primary surface and card background. Warmer and softer than white — never use pure
+          #FFFFFF anywhere in the brand.</p>
+        <span class="tag aaa">Surface · pairs AAA with navy</span>
+      </div>
+    </div>
+    <!-- Stone -->
+    <div class="swatch">
+      <div class="chip" style="background:var(--stone)"></div>
+      <div class="body"><h4>Soft Stone <span class="note">/ neutral</span></h4>
+        <div class="hexrow"><span>#D9D2C5</span><span>217 · 210 · 197</span></div>
+        <p class="use">Dividers, disabled states, subtle panels, alternating section bands, image mat
+          borders. The connective tissue.</p>
+        <span class="tag deco">Decorative / surfaces</span>
+      </div>
+    </div>
+    <!-- Champagne -->
+    <div class="swatch">
+      <div class="chip" style="background:var(--champagne)"></div>
+      <div class="body"><h4>Champagne Gold <span class="note">/ accent</span></h4>
+        <div class="hexrow"><span>#C2A878</span><span>194 · 168 · 120</span></div>
+        <p class="use">The single luxury accent — focus rings, underlines, ornaments, monogram foil,
+          "limited availability" cues. Use sparingly: scarcity is the point.</p>
+        <span class="tag aa">AA on navy · 6.30:1</span>
+      </div>
+    </div>
+    <!-- Dusty Rose -->
+    <div class="swatch">
+      <div class="chip" style="background:var(--rose)"></div>
+      <div class="body"><h4>Dusty Rose <span class="note">/ accent</span></h4>
+        <div class="hexrow"><span>#C3A29B</span><span>195 · 162 · 155</span></div>
+        <p class="use">Romance cue echoing the site's floral work. Tints behind testimonials, journal
+          tags, soft gradients. Decorative only — never body text.</p>
+        <span class="tag deco">Decorative / large only · 2.08:1</span>
+      </div>
+    </div>
+    <!-- Charcoal -->
+    <div class="swatch">
+      <div class="chip" style="background:var(--charcoal)"></div>
+      <div class="body"><h4>Charcoal <span class="note">/ ink alt</span></h4>
+        <div class="hexrow"><span>#2A2724</span><span>42 · 39 · 36</span></div>
+        <p class="use">Warm near-black for body copy on long-form journal pages where navy feels too cool.
+          An alternative ink, not a second brand colour.</p>
+        <span class="tag aaa">AAA on ivory · 13.19:1</span>
+      </div>
+    </div>
+    <!-- Light Neutral -->
+    <div class="swatch">
+      <div class="chip" style="background:var(--bg);border-bottom:1px solid var(--color-line)"></div>
+      <div class="body"><h4>Light Neutral <span class="note">/ page</span></h4>
+        <div class="hexrow"><span>#FBF9F4</span><span>251 · 249 · 244</span></div>
+        <p class="use">The default page background behind ivory cards. Establishes a soft, paper-like base
+          that subtly separates surfaces from page.</p>
+        <span class="tag aaa">Page base · pairs AAA with navy</span>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-size:24px;margin:var(--s-9) 0 var(--s-2)">Tint &amp; shade ramps</h3>
+  <p class="note">Each anchor extends into a 50–900 ramp for borders, hovers, gradients and states.</p>
+  <p class="note" style="margin-top:var(--s-5)">Moreni Sand</p>
+  <div class="ramp">
+    <span style="background:var(--sand-50)">50</span><span style="background:var(--sand-100)">100</span>
+    <span style="background:var(--sand-200)">200</span><span style="background:var(--sand-300)">300</span>
+    <span style="background:var(--sand-400)">400</span><span style="background:var(--sand-500);color:#fff">500</span>
+    <span style="background:var(--sand-600);color:#fff">600</span><span style="background:var(--sand-700);color:#fff">700</span>
+    <span style="background:var(--sand-800);color:#fff">800</span><span style="background:var(--sand-900);color:#fff">900</span>
+  </div>
+  <p class="note" style="margin-top:var(--s-5)">Deep Navy</p>
+  <div class="ramp">
+    <span style="background:var(--navy-50)">50</span><span style="background:var(--navy-100)">100</span>
+    <span style="background:var(--navy-200)">200</span><span style="background:var(--navy-300);color:#fff">300</span>
+    <span style="background:var(--navy-400);color:#fff">400</span><span style="background:var(--navy-500);color:#fff">500</span>
+    <span style="background:var(--navy-600);color:#fff">600</span><span style="background:var(--navy-700);color:#fff">700</span>
+    <span style="background:var(--navy-800);color:#fff">800</span><span style="background:var(--navy-900);color:#fff">900</span>
+  </div>
+</div></section>
+
+<!-- ===================== 4. TYPOGRAPHY ===================== -->
+<section class="section" id="type"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">04 — Typography</span>
+    <h2>A high-contrast serif, a quiet geometric sans</h2>
+    <p>Type does the heavy lifting in a brand this restrained. The pairing is editorial and timeless:
+      a romantic display serif for emotion, a precise geometric sans for clarity, and a fine script
+      reserved for the rarest, most ceremonial moments.</p>
+  </div>
+
+  <div class="type-card">
+    <div class="label"><span>Primary Serif — Display &amp; Headlines</span><span>Cormorant Garamond</span></div>
+    <div style="font-family:var(--serif);font-size:64px;font-weight:300;line-height:1;letter-spacing:-.01em">
+      Every detail, intentional</div>
+    <div style="font-family:var(--serif);font-style:italic;font-size:40px;font-weight:400;color:var(--sand-700);margin-top:var(--s-3)">
+      A celebration born from a story</div>
+    <p class="note" style="margin-top:var(--s-5)">High-contrast, generous, editorial. Weights 300–500.
+      Use italics for emphasis &amp; romance. Tighten tracking on large sizes (−0.01 to −0.02em).</p>
+  </div>
+
+  <div class="type-card">
+    <div class="label"><span>Secondary Sans — UI, Body &amp; Labels</span><span>Jost</span></div>
+    <div style="font-family:var(--sans);font-weight:400;font-size:30px">Modern, refined, highly legible.</div>
+    <div style="font-family:var(--sans);font-weight:300;font-size:15px;max-width:560px;margin-top:var(--s-3);color:var(--color-ink-soft)">
+      A geometric sans with art-deco bones that echo the serif's elegance. Used for body copy, navigation,
+      buttons, captions and form fields. Body weight 300; UI labels 400.</div>
+    <div style="font-family:var(--sans);font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;margin-top:var(--s-4);color:var(--sand-700)">
+      Eyebrows &amp; labels — uppercase, 0.24em tracking</div>
+  </div>
+
+  <div class="type-card">
+    <div class="label"><span>Accent — Ceremonial Only</span><span>Pinyon Script</span></div>
+    <div style="font-family:var(--script);font-size:62px;color:var(--sand-600);line-height:1">Kristina &amp; Jón</div>
+    <p class="note" style="margin-top:var(--s-3)">Reserved for monograms, invitation moments, signatures
+      and section openers. Never for UI, never below 40px, never more than a few words.</p>
+  </div>
+
+  <h3 style="font-size:24px;margin:var(--s-8) 0 var(--s-3)">Type scale — desktop / mobile</h3>
+  <div class="type-card">
+    <div class="scale-row"><span class="spec">Display · clamp 48→118px · LH 0.96 · −0.02em</span>
+      <span style="font-family:var(--serif);font-size:48px;font-weight:300">Display</span></div>
+    <div class="scale-row"><span class="spec">H1 · 56 / 36px · LH 1.05 · −0.01em</span>
+      <span style="font-family:var(--serif);font-size:44px;font-weight:400">Heading One</span></div>
+    <div class="scale-row"><span class="spec">H2 · 40 / 28px · LH 1.1</span>
+      <span style="font-family:var(--serif);font-size:34px;font-weight:400">Heading Two</span></div>
+    <div class="scale-row"><span class="spec">H3 · 28 / 22px · LH 1.2</span>
+      <span style="font-family:var(--serif);font-size:26px;font-weight:500">Heading Three</span></div>
+    <div class="scale-row"><span class="spec">Lede · 22 / 18px · LH 1.6 · weight 300</span>
+      <span style="font-family:var(--sans);font-size:20px;font-weight:300">Introductory paragraph lede</span></div>
+    <div class="scale-row"><span class="spec">Body · 17 / 16px · LH 1.7 · weight 300</span>
+      <span style="font-family:var(--sans);font-size:16px;font-weight:300">Body copy for paragraphs</span></div>
+    <div class="scale-row"><span class="spec">Small · 14 / 13px · LH 1.6</span>
+      <span style="font-family:var(--sans);font-size:14px">Caption &amp; secondary text</span></div>
+    <div class="scale-row"><span class="spec">Label · 11px · LH 1.4 · 0.24em · UPPER</span>
+      <span style="font-family:var(--sans);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--sand-700)">Eyebrow Label</span></div>
+  </div>
+  <p class="note">Letter-spacing rule of thumb: large serif headings tighten (−0.01 to −0.02em);
+    body stays at 0; all-caps sans labels open up to 0.18–0.32em. Body line-height never below 1.6.</p>
+</div></section>
+
+<!-- ===================== 5. LOGO ===================== -->
+<section class="section" id="logo"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">05 — Logo System</span>
+    <h2>One wordmark, one monogram, infinite restraint</h2>
+    <p>No symbol-and-text lockup competing for attention. The brand <em>is</em> its typography: a
+      letter-spaced serif wordmark for primary use, and a refined "M" monogram for favicons, wax-seal
+      moments, social avatars and embossing.</p>
+  </div>
+  <div class="grid logo-grid">
+    <div class="logo-cell">
+      <span class="cap">Primary Wordmark</span>
+      <div class="wordmark">Moreni<span class="sub">Events · Reykjavík · London</span></div>
+    </div>
+    <div class="logo-cell dark">
+      <span class="cap">On Navy</span>
+      <div class="wordmark" style="color:var(--ivory)">Moreni<span class="sub">Events · Reykjavík · London</span></div>
+    </div>
+    <div class="logo-cell sand">
+      <span class="cap">On Sand</span>
+      <div class="wordmark" style="color:var(--navy-800)">Moreni<span class="sub" style="color:var(--navy-700)">Events</span></div>
+    </div>
+    <div class="logo-cell">
+      <span class="cap">Monogram</span>
+      <div class="monogram" style="color:var(--navy-700)">M</div>
+    </div>
+    <div class="logo-cell dark">
+      <span class="cap">Monogram · Foil</span>
+      <div class="monogram" style="color:var(--champagne)">M</div>
+    </div>
+    <div class="logo-cell">
+      <span class="cap">Clear Space (min = cap-height "M")</span>
+      <div class="clearspace"><span class="x" style="top:6px;left:10px">M</span>
+        <div class="wordmark" style="font-size:20px">Moreni</div></div>
+    </div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:var(--s-7);margin-top:var(--s-7)">
+    <div>
+      <h3 style="font-size:22px;margin-bottom:var(--s-3)">Rules</h3>
+      <p class="note" style="line-height:2">
+        · Clear space = the cap-height of the "M" on all sides.<br>
+        · Minimum wordmark width: 110px digital / 28mm print.<br>
+        · Minimum monogram: 24px favicon / 16mm seal.<br>
+        · Approved colours: Navy, Ivory, Sand, Champagne foil only.<br>
+        · Never: stretch, recolour outside palette, add shadow, outline,
+        rotate, or place on busy imagery without a scrim.</p>
+    </div>
+    <div>
+      <h3 style="font-size:22px;margin-bottom:var(--s-3)">Icon system</h3>
+      <p class="note" style="margin-bottom:var(--s-5)">Hairline (1.1px) line icons sharing the serif's
+        delicacy — used for services &amp; contact only.</p>
+      <div class="iconset">
+        <div class="i"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5-9-9 1-8 5-8 4 3 4 3 0-3 4-3 7 4 5 8-9 9-9 9z"/></svg>Romance</div>
+        <div class="i"><svg viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6"/></svg>Estate</div>
+        <div class="i"><svg viewBox="0 0 24 24"><path d="M12 2v6M5 8l14 0M7 8c0 6 2 12 5 12s5-6 5-12"/></svg>Candlelight</div>
+        <div class="i"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg>Service</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===================== 6. VISUAL LANGUAGE ===================== -->
+<section class="section" id="visual"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">06 — Visual Language</span>
+    <h2>Cinematic, emotional, never staged</h2>
+    <p>Photography is the brand's most expensive asset and its loudest voice. It should feel like a still
+      from a film: a moment caught, not arranged.</p>
+  </div>
+  <div class="grid viz">
+    <div class="t"><h4>Style</h4><p>Documentary-editorial. Real moments — a glance, a held hand, a veil
+      mid-air. Avoid stiff portraits and "smile at camera" shots.</p></div>
+    <div class="t"><h4>Light</h4><p>Natural &amp; directional. Golden candlelight indoors; soft silver
+      daylight outdoors. No on-camera flash, no clinical brightness.</p></div>
+    <div class="t"><h4>Treatment</h4><p>Warm, slightly desaturated. Lift shadows gently, protect highlights,
+      add fine grain. A subtle sand duotone for hero overlays.</p></div>
+    <div class="t"><h4>Composition</h4><p>Rule-of-thirds &amp; generous negative space. Let the subject sit
+      small within the frame — the environment is part of the story.</p></div>
+    <div class="t"><h4>Art direction</h4><p>One emotion per image. Texture over symmetry. Candles, linen,
+      botanicals, architecture as supporting cast.</p></div>
+    <div class="t"><h4>Negative space</h4><p>At least 40% breathing room around hero subjects so type and
+      whitespace can layer over imagery without crowding.</p></div>
+  </div>
+  <h3 style="font-size:22px;margin:var(--s-8) 0 var(--s-2)">Approved crops</h3>
+  <p class="note">Editorial verticals lead; cinematic horizontals for heroes; square for social only.</p>
+  <div class="crop-demo">
+    <div class="crop"><div class="ar" style="width:120px;height:150px">4:5</div><div class="note" style="padding:6px">Portfolio / portrait</div></div>
+    <div class="crop"><div class="ar" style="width:120px;height:160px">3:4</div><div class="note" style="padding:6px">Journal / cards</div></div>
+    <div class="crop"><div class="ar" style="width:220px;height:124px">16:9</div><div class="note" style="padding:6px">Hero / cinematic</div></div>
+    <div class="crop"><div class="ar" style="width:130px;height:130px">1:1</div><div class="note" style="padding:6px">Social only</div></div>
+  </div>
+</div></section>
+
+<!-- ===================== 7. UI COMPONENTS ===================== -->
+<section class="section" id="ui"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">07 — UI Component Library</span>
+    <h2>Components that get out of the way</h2>
+    <p>Sharp, near-square corners (4px max), hairline borders, and one slow transition speed (0.35s).
+      Nothing bounces; everything settles.</p>
+  </div>
+
+  <!-- Buttons -->
+  <div class="demo">
+    <div class="title">Buttons — primary · secondary · ghost · text</div>
+    <div class="btn-row">
+      <button class="btn btn-primary">Get in touch</button>
+      <button class="btn btn-secondary">View our work</button>
+      <button class="btn btn-ghost">Read journal</button>
+      <button class="btn btn-text">Enquire &rarr;</button>
+    </div>
+    <p class="note" style="margin-top:var(--s-5)">Hover: primary darkens + lifts 1px + shadow; secondary
+      fills navy; text underline shifts to sand. Padding 15×34. Letter-spacing 0.16em uppercase.</p>
+  </div>
+
+  <!-- Forms -->
+  <div class="demo">
+    <div class="title">Forms — inputs · select · textarea · validation</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--s-5)">
+      <div>
+        <div class="field"><label>Full name</label><input class="input" placeholder="Kristina Moreni"></div>
+        <div class="field"><label>Celebration type</label>
+          <select class="select"><option>Full planning</option><option>Event design</option>
+          <option>Destination</option><option>On-the-day</option></select></div>
+      </div>
+      <div>
+        <div class="field ok"><label>Email</label><input class="input" value="hello@morenievents.com">
+          <div class="msg ok">✓ Looks perfect</div></div>
+        <div class="field err"><label>Guest count</label><input class="input" value="—">
+          <div class="msg err">Please add an approximate number</div></div>
+      </div>
+    </div>
+    <div class="field" style="max-width:none"><label>Tell us your story</label>
+      <textarea class="textarea" placeholder="We listen before we design…"></textarea></div>
+    <p class="note">Focus state: champagne border + soft 3px champagne glow + surface lifts to white.
+      Backgrounds sit on page-neutral until focused.</p>
+  </div>
+
+  <!-- Navigation -->
+  <div class="demo">
+    <div class="title">Navigation — header (live at top of page)</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:var(--s-4) 0;border-bottom:1px solid var(--color-line);flex-wrap:wrap;gap:12px">
+      <div class="brandmark">Moreni<b> Events</b></div>
+      <div style="display:flex;gap:var(--s-5)">
+        <span class="eyebrow" style="color:var(--navy-600)">Portfolio</span>
+        <span class="eyebrow" style="color:var(--navy-600)">About</span>
+        <span class="eyebrow" style="color:var(--navy-600)">Journal</span>
+        <span class="eyebrow" style="color:var(--navy-600)">Contact</span>
+      </div>
+    </div>
+    <p class="note" style="margin-top:var(--s-4)">Translucent, blurred, hairline-bottom. Mega-menu opens
+      full-width ivory panel with a featured portfolio image left + grouped links right. Mobile collapses
+      to a centred serif menu over a full-screen navy scrim.</p>
+  </div>
+
+  <!-- Cards -->
+  <div class="demo">
+    <div class="title">Cards — portfolio · service · journal</div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div class="card"><div class="img"><div class="ph" style="background:linear-gradient(150deg,var(--navy-400),var(--sand-400))"></div><span class="loc">Lake Como</span></div>
+        <div class="body"><span class="k">Destination</span><h4>Kristina &amp; Jón</h4><p>A floral cathedral on the water.</p></div></div>
+      <div class="card"><div class="img"><div class="ph" style="background:linear-gradient(150deg,var(--rose),var(--sand-300))"></div><span class="loc">Reykjavík</span></div>
+        <div class="body"><span class="k">Northern Snow</span><h4>Anna &amp; Jón</h4><p>Candlelight against the dark.</p></div></div>
+      <div style="display:flex;flex-direction:column;gap:var(--s-6);justify-content:center">
+        <div class="service-card"><span class="num">01</span><h4>Full Planning</h4><p>Concept to last dance.</p></div>
+        <div class="service-card"><span class="num">02</span><h4>Event Design</h4><p>Colour, texture, light, space.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sections -->
+  <div class="demo">
+    <div class="title">Section patterns — hero · testimonial · dividers</div>
+    <div class="demo-hero">
+      <span class="eyebrow">Begin Your Story</span>
+      <h3>Let's create something <em>extraordinary</em></h3>
+      <div style="position:relative;margin-top:var(--s-5)"><button class="btn btn-primary" style="background:var(--champagne);color:var(--navy-800)">Get in touch</button></div>
+    </div>
+    <div class="divider ornate"></div>
+    <div class="demo-quote">
+      <blockquote>"They didn't just plan our wedding — they understood us."</blockquote>
+      <div class="who">Elena &amp; Marco · Tuscany</div>
+    </div>
+  </div>
+
+  <!-- foundations -->
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:var(--s-6)">
+    <div class="viz t"><h4>Radius</h4><p>none 0 · sm 2 · md 4 · lg 8 · pill. Default md (4px). Keep it sharp —
+      luxury reads as crisp, not rounded.</p></div>
+    <div class="viz t"><h4>Spacing</h4><p>8pt base: 4·8·12·16·24·32·48·64·96·128·192. Sections breathe at
+      96–192px vertical.</p></div>
+    <div class="viz t"><h4>Grid</h4><p>12-column · 1180px max · 32px gutters · 24px outer (mobile).
+      Generous margins over edge-to-edge.</p></div>
+    <div class="viz t"><h4>Shadows</h4><p>Four steps, all cool navy-tinted &amp; soft. Used only on
+      hover-lift cards and floating menus — never on flat content.</p></div>
+    <div class="viz t"><h4>Dividers</h4><p>1px #E4DCCD hairlines; ornate "✦" champagne divider reserved for
+      section breaks &amp; quotes.</p></div>
+    <div class="viz t"><h4>States</h4><p>One timing: 0.35s ease. Hover lifts &amp; warms; focus = champagne
+      glow; disabled = stone + 0.5 opacity.</p></div>
+  </div>
+</div></section>
+
+<!-- ===================== 8. TOKENS ===================== -->
+<section class="section" id="tokens"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">08 — Design Tokens</span>
+    <h2>Production-ready, framework-agnostic</h2>
+    <p>Drop these into Tailwind, CSS variables, or a Figma token plugin. Naming mirrors the system above.</p>
+  </div>
+  <button class="copybtn" onclick="copyTokens()">Copy JSON</button>
+  <pre id="tokens"><code>{
+  "colors": {
+    "brand": {
+      "sand":      { "500": "#BBAD95", "primary": true },
+      "navy":      { "700": "#1B2A41" },
+      "champagne": "#C2A878",
+      "rose":      "#C3A29B"
+    },
+    "neutral": {
+      "ivory":    "#F6F1E7",
+      "stone":    "#D9D2C5",
+      "charcoal": "#2A2724",
+      "page":     "#FBF9F4",
+      "line":     "#E4DCCD"
+    },
+    "sand": { "50":"#F7F5F3","100":"#EFECE7","200":"#E1DBD0","300":"#D3CABB",
+      "400":"#C7BCA8","500":"#BBAD95","600":"#A79576","700":"#8D7C5E","800":"#665B47","900":"#474033" },
+    "navy": { "50":"#EDF0F4","100":"#D3DBE5","200":"#A6B5C6","300":"#6E84A0",
+      "400":"#3F5777","500":"#28405E","600":"#1F3350","700":"#1B2A41","800":"#14202F","900":"#0E1722" },
+    "semantic": {
+      "ink":"#1B2A41","inkSoft":"#28405E","accent":"#C2A878",
+      "surface":"#F6F1E7","page":"#FBF9F4","success":"#5C7C58","error":"#A24B3C"
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "serif":"'Cormorant Garamond', Georgia, serif",
+      "sans":"'Jost', system-ui, sans-serif",
+      "script":"'Pinyon Script', cursive"
+    },
+    "scale": {
+      "display": { "size":"clamp(48px,9vw,118px)","lh":0.96,"tracking":"-0.02em","family":"serif","weight":300 },
+      "h1": { "size":"56px","mobile":"36px","lh":1.05,"tracking":"-0.01em","family":"serif","weight":400 },
+      "h2": { "size":"40px","mobile":"28px","lh":1.1,"family":"serif","weight":400 },
+      "h3": { "size":"28px","mobile":"22px","lh":1.2,"family":"serif","weight":500 },
+      "lede": { "size":"22px","mobile":"18px","lh":1.6,"family":"sans","weight":300 },
+      "body": { "size":"17px","mobile":"16px","lh":1.7,"family":"sans","weight":300 },
+      "small": { "size":"14px","mobile":"13px","lh":1.6,"family":"sans","weight":300 },
+      "label": { "size":"11px","lh":1.4,"tracking":"0.24em","case":"uppercase","family":"sans","weight":400 }
+    }
+  },
+  "spacing": { "1":"4px","2":"8px","3":"12px","4":"16px","5":"24px",
+    "6":"32px","7":"48px","8":"64px","9":"96px","10":"128px","11":"192px" },
+  "radius": { "none":"0","sm":"2px","md":"4px","lg":"8px","pill":"999px" },
+  "shadows": {
+    "xs":"0 1px 2px rgba(27,42,65,0.05)",
+    "sm":"0 2px 8px rgba(27,42,65,0.06)",
+    "md":"0 8px 28px rgba(27,42,65,0.10)",
+    "lg":"0 20px 60px rgba(27,42,65,0.14)"
+  },
+  "motion": { "duration":"0.35s","easing":"ease","hoverLift":"-1px to -4px" },
+  "grid": { "maxWidth":"1180px","columns":12,"gutter":"32px","margin":"24px" }
+}</code></pre>
+</div></section>
+
+<!-- ===================== 9. ACCESSIBILITY ===================== -->
+<section class="section" id="access"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">09 — Accessibility</span>
+    <h2>Restraint that still includes everyone</h2>
+    <p>Verified WCAG contrast ratios for the core pairings. The warm accents are beautiful and
+      <em>decorative</em> — they carry no text-critical meaning.</p>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+    <div class="viz t"><h4>Navy on Ivory — 12.83:1</h4><p>AAA. The default text pairing for everything.</p></div>
+    <div class="viz t"><h4>Charcoal on Ivory — 13.19:1</h4><p>AAA. Long-form journal body alternative.</p></div>
+    <div class="viz t"><h4>Ivory on Navy — 12.83:1</h4><p>AAA. Dark sections, footer, hero.</p></div>
+    <div class="viz t"><h4>Champagne on Navy — 6.30:1</h4><p>AA all sizes. Safe for accent links on navy.</p></div>
+    <div class="viz t"><h4>Sand on Navy — 6.55:1</h4><p>AA all sizes. Sand text only ever on dark grounds.</p></div>
+    <div class="viz t" style="border-color:var(--color-error)"><h4>Sand / Rose on Ivory — ~2:1</h4><p>Fails text contrast.
+      Use for fills, large display &amp; ornament only — never body or small text.</p></div>
+  </div>
+  <p class="note" style="margin-top:var(--s-6);line-height:2">
+    · Focus visible on every interactive element (champagne 3px ring).<br>
+    · Never rely on colour alone — pair validation colour with icon + text.<br>
+    · Body text minimum 16px; line-height ≥1.6; line length 60–75 characters.<br>
+    · Decorative imagery gets empty alt; meaningful imagery gets descriptive alt.<br>
+    · Respect <code>prefers-reduced-motion</code> — disable lifts &amp; parallax.</p>
+</div></section>
+
+<!-- ===================== 10. MOBILE ===================== -->
+<section class="section" id="mobile"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">10 — Mobile Guidelines</span>
+    <h2>The same calm, in the palm</h2>
+    <p>Luxury survives the small screen through breathing room and touch comfort, not density.</p>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+    <div class="viz t"><h4>Outer margins</h4><p>24px gutters minimum. Never let imagery or type touch the edge
+      except intentional full-bleed heroes.</p></div>
+    <div class="viz t"><h4>Touch targets</h4><p>Minimum 48×48px. Buttons go full-width below 640px; nav becomes
+      a centred serif overlay on a navy scrim.</p></div>
+    <div class="viz t"><h4>Type scale-down</h4><p>Display clamps to ~48px, H1→36, H2→28, body→16. Headlines keep
+      tight tracking; labels keep wide tracking.</p></div>
+    <div class="viz t"><h4>Rhythm</h4><p>Section padding relaxes to 64–96px. One idea per screen; let users
+      scroll into each moment.</p></div>
+    <div class="viz t"><h4>Imagery</h4><p>Switch heroes to 4:5 / 3:4 verticals on mobile. Keep negative space for
+      overlaid type legibility.</p></div>
+    <div class="viz t"><h4>Performance</h4><p>Lazy-load below the fold, serve AVIF/WebP, preload the hero &amp;
+      both brand fonts. Quiet luxury still loads fast.</p></div>
+  </div>
+</div></section>
+
+<!-- ===================== MANIFESTO ===================== -->
+<section class="section" id="manifesto"><div class="wrap">
+  <div class="manifesto">
+    <div class="script">The Moreni Manifesto</div>
+    <h3>How the brand should feel</h3>
+    <p>Moreni Events should feel like being <em>quietly understood</em>. It is the warmth of candlelight on
+      stone, the hush before a ceremony, the confidence of a studio that turns down more work than it takes.</p>
+    <p>We move slowly and on purpose. We give every page room to breathe, every image room to feel, every
+      word room to mean something. We choose the <em>warm ivory</em> over the cold white, the <em>deep navy</em>
+      over the safe grey, the single line of <em>champagne</em> over a wall of decoration.</p>
+    <p>Nothing shouts. Nothing trends. Restraint is the luxury. We design the way we plan a celebration —
+      we listen before we design, and we design before we plan — so that what remains is only the essential,
+      and the essential is unforgettable.</p>
+    <p style="color:var(--sand-300);font-style:italic">Modern, bespoke, authentic — celebrations crafted with soul.</p>
+  </div>
+</div></section>
+
+<footer>Moreni Events · Brand &amp; Design System v1.0 · Reykjavík &amp; London</footer>
+
+<script>
+function copyTokens(){
+  const t=document.getElementById('tokens').innerText;
+  navigator.clipboard.writeText(t).then(()=>{
+    const b=document.querySelector('.copybtn');const o=b.innerText;
+    b.innerText='Copied ✓';setTimeout(()=>b.innerText=o,1600);
+  });
+}
+</script>
+</body>
+</html>
